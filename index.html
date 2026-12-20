@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muthukumar M | Digital Marketing, SEO &amp; Data Analytics</title>
   <meta name="description" content="Interactive 3D portfolio of Muthukumar M — Digital Marketing Executive, SEO Specialist, Data Analyst & Full-Stack Web Builder from Coimbatore, Tamil Nadu." />
+  <link rel="canonical" href="https://muthusportfolio.vercel.app/" />
+  <script>
+    (() => {
+      if (!window.location.search) return;
+      const url = new URL(window.location.href);
+      let changed = false;
+      for (const key of Array.from(url.searchParams.keys())) {
+        if (key.startsWith("utm_")) {
+          url.searchParams.delete(key);
+          changed = true;
+        }
+      }
+      if (changed) {
+        const clean = url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash;
+        window.history.replaceState(null, "", clean);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css?v=28" />
 </head>
 <body class="intro-on">
