@@ -2111,19 +2111,270 @@ body.intro-on .blur-word {
 }
 
 @media (max-width: 720px) {
+  button,
+  a,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+  .container {
+    width: min(var(--container), calc(100% - 28px));
+  }
+  .nav-wrap {
+    top: 10px;
+  }
+  .nav-inner {
+    width: calc(100% - 20px);
+    gap: 6px;
+  }
+  .sound-btn {
+    height: 38px;
+    padding: 0 10px;
+    flex-shrink: 0;
+  }
   .sound-btn .sound-label {
     display: none;
   }
+  .nav-center {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 8px;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .nav-logo {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .nav-links-wrap {
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+  }
   .nav-links {
-    gap: 10px;
+    gap: 11px;
+    padding: 0 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
   }
   .nav-links a {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-meter {
+    height: 5px;
+    gap: 3px;
+    padding: 0 4px;
+  }
+  .cta-btn {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 0.66rem;
+    gap: 6px;
+    flex-shrink: 0;
+    letter-spacing: 0.06em;
+  }
+
+  .intro-skip {
+    right: 16px;
+    bottom: 18px;
+    padding: 7px 14px;
+    font-size: 0.7rem;
+  }
+  .welcome-word {
+    font-size: clamp(1.9rem, 10vw, 3.6rem);
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+  .intro-welcome.is-visible .welcome-word {
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 78px 0 42px;
+  }
+  .hero-meta-row {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .hero-meta-row .mono-tag {
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+  .capsule-stage-3d {
+    height: 158px;
+    gap: 6px;
+    margin: 4px 0 8px;
+  }
+  .pulse-fill,
+  .pulse-depth {
+    height: 150px;
+  }
+  .pulse-code {
+    font-size: clamp(0.54rem, 2.5vw, 0.72rem);
+    letter-spacing: 0.02em;
+  }
+  .capsule-readout {
+    font-size: 0.66rem;
+  }
+  .capsule-detail-panel {
+    padding: 10px 12px;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .detail-text {
+    font-size: 0.82rem;
+  }
+  .hero-title {
+    font-size: clamp(2.1rem, 9.8vw, 3.4rem);
+    line-height: 0.96;
+  }
+  .hero-sub-badge {
+    margin: 8px 0;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    max-width: 100%;
+  }
+  .hero-bottom {
+    margin-top: 20px;
+  }
+  .hero-lead {
+    font-size: 0.96rem;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost {
+    width: 100%;
+    max-width: 340px;
+  }
+  .stats-strip {
+    margin-top: 28px;
+    gap: 10px;
+    padding-top: 18px;
+  }
+  .stat-item {
+    padding: 13px;
+  }
+  .stat-val {
+    font-size: 1.6rem;
+  }
+
+  .section {
+    padding: 54px 0;
+    overflow-x: clip;
+  }
+  .reveal-3d {
+    transform: translate3d(0, 24px, 0);
+  }
+  .reveal-3d.in-view {
+    transform: translate3d(0, 0, 0);
+  }
+  .marquee-track {
+    font-size: 1.15rem;
+    gap: 18px;
+  }
+  .about-grid {
+    gap: 26px;
   }
   .exp-grid,
   .sim-body,
   .about-meta {
     grid-template-columns: 1fr;
+  }
+  .orbit-block {
+    margin-top: 42px;
+    padding-top: 34px;
+  }
+  .orbit-viewport {
+    height: 270px;
+    overflow: hidden;
+  }
+  .orbit-ring {
+    width: min(260px, calc(100vw - 88px));
+    height: 218px;
+  }
+  .orbit-card {
+    padding: 16px;
+  }
+  .orbit-card h4 {
+    font-size: 1.35rem;
+  }
+  .orbit-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .orbit-btn {
+    padding: 8px 12px;
+    font-size: 0.68rem;
+    flex: 1;
+    text-align: center;
+  }
+  .exp-spotlight {
+    gap: 24px;
+    padding-bottom: 36px;
+  }
+  .project-feature {
+    margin-top: 38px;
+    gap: 24px;
+  }
+  .dai-simulator {
+    padding: 18px;
+  }
+  .sim-body {
+    justify-items: center;
+  }
+  .sim-controls {
+    width: 100%;
+  }
+  .tl-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .cert-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .outreach-box {
+    padding: 16px;
+  }
+  .outreach-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .outreach-actions > * {
+    flex: 1 1 135px;
+    text-align: center;
+  }
+  .giant-footer-mark {
+    font-size: clamp(2.1rem, 12vw, 4.4rem);
+    margin: 6px 0 18px;
+  }
+  .footer-right {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .resume-modal {
+    padding: 12px 8px;
+  }
+  .modal-toolbar {
+    padding: 12px 14px;
+  }
+  .ats-resume {
+    padding: 18px 16px;
+    font-size: 0.88rem;
+  }
+  .ats-header h1 {
+    font-size: 1.7rem;
   }
   .ats-contact {
     text-align: left;

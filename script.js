@@ -1073,7 +1073,7 @@
     if (!navIndicator || !navLinksUl || !activeLink) return;
     const ulRect = navLinksUl.getBoundingClientRect();
     const linkRect = activeLink.getBoundingClientRect();
-    const left = linkRect.left - ulRect.left;
+    const left = navLinksUl.scrollLeft + (linkRect.left - ulRect.left);
     navIndicator.style.width = `${linkRect.width}px`;
     navIndicator.style.transform = `translateX(${left}px)`;
   }
