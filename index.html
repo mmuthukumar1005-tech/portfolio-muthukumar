@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muthukumar M | Digital Marketing, SEO &amp; Data Analytics</title>
+  <meta name="description" content="Interactive 3D portfolio of Muthukumar M — Digital Marketing Executive, SEO Specialist, Data Analyst & Full-Stack Web Builder from Coimbatore, Tamil Nadu." />
+  <link rel="stylesheet" href="./styles.css?v=28" />
+</head>
+<body class="intro-on">
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <!-- Custom Floating 3D Hover Chip Cursor -->
+  <div class="hover-cursor" id="hoverCursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-chip" id="cursorChip">EXPLORE</span>
+  </div>
+
+  <!-- 3D RING FLY-THROUGH ENTRANCE (Pure ring + clean WELCOME finale) -->
+  <div class="intro-curtain" id="introCurtain" role="dialog" aria-modal="true" aria-label="Portfolio intro animation">
+    <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+    <div class="intro-welcome" id="introWelcome" aria-hidden="true">
+      <div class="welcome-halo" aria-hidden="true"></div>
+      <div class="welcome-word">WELCOME</div>
+    </div>
+    <button class="intro-skip" id="introSkipBtn" type="button" data-cursor="SKIP">Skip</button>
+    <div class="intro-bar" aria-hidden="true"><i id="introBarFill"></i></div>
+  </div>
+
+  <!-- Persistent Top Navigation (dkton.at floating bar + animated nav meter) -->
+  <header class="nav-wrap" id="topNav">
+    <div class="nav-inner">
+      <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle ambient audio and UI sound" data-cursor="AUDIO">
+        <span class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <span class="sound-label">SOUND OFF</span>
+      </button>
+
+      <nav class="nav-center" aria-label="Primary navigation">
+        <a class="nav-logo" href="#hero" aria-label="Muthukumar M Home" data-cursor="TOP">
+          <span class="logo-mark">M</span>
+        </a>
+        <div class="nav-links-wrap">
+          <ul class="nav-links" id="navLinks">
+            <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+            <li><a href="#hero" data-section="hero" class="active">INTRO</a></li>
+            <li><a href="#disciplines" data-section="disciplines">DISCIPLINES</a></li>
+            <li><a href="#experience" data-section="experience">PROJECTS</a></li>
+            <li><a href="#skills" data-section="skills">SKILLS</a></li>
+            <li><a href="#faq" data-section="faq">FAQ</a></li>
+          </ul>
+          <div class="nav-meter" aria-hidden="true">
+            <span class="meter-bar" data-seg="0"></span>
+            <span class="meter-bar" data-seg="1"></span>
+            <span class="meter-bar" data-seg="2"></span>
+            <span class="meter-bar" data-seg="3"></span>
+            <span class="meter-bar" data-seg="4"></span>
+            <span class="meter-bar" data-seg="5"></span>
+          </div>
+        </div>
+      </nav>
+
+      <a class="cta-btn" href="#contact" data-cursor="CONNECT">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+        <span class="cta-dot" aria-hidden="true"></span>
+        <span>CONTACT</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="smoothRoot">
+    <!-- HERO SECTION WITH 3D PARTICLE FIELD & KINETIC CAPSULES -->
+    <section class="hero" id="hero">
+      <canvas class="bg-3d-canvas" id="hero3dCanvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-meta-row">
+          <span class="mono-tag">[ DIGITAL MARKETING &bull; DATA ANALYTICS &bull; FULL-STACK WEB ]</span>
+          <div class="hero-meta-actions">
+            <button class="replay-pill mono-tag" id="heroReplayBtn" type="button" data-cursor="REPLAY">&#10022; REPLAY 3D INTRO</button>
+            <span class="mono-tag status-pill"><span class="live-dot"></span> OPEN TO WORK &bull; COIMBATORE</span>
+          </div>
+        </div>
+
+        <!-- Signature dkton.at Tall Dynamic 3D Extruded Capsule Visualizer -->
+        <div class="capsule-stage-3d" id="capsuleStage" aria-label="Interactive 3D skill spectrum">
+          <button class="pulse-slot" type="button" data-note="220" data-label="ON-PAGE &amp; TECHNICAL SEO" data-cursor="SEO 3D">
+            <span class="pulse-depth c1" aria-hidden="true"></span>
+            <span class="pulse-fill c1"><span class="pulse-gloss" aria-hidden="true"></span></span>
+            <span class="pulse-code">SEO</span>
+          </button>
+          <button class="pulse-slot" type="button" data-note="261.6" data-label="GOOGLE SEARCH CONSOLE &amp; GA4" data-cursor="GA4 3D">
+            <span class="pulse-depth c2" aria-hidden="true"></span>
+            <span class="pulse-fill c2"><span class="pulse-gloss" aria-hidden="true"></span></span>
+            <span class="pulse-code">GA4</span>
+          </button>
+          <button class="pulse-slot" type="button" data-note="329.6" data-label="PYTHON &amp; DATA ANALYTICS" data-cursor="DATA 3D">
+            <span class="pulse-depth c3" aria-hidden="true"></span>
+            <span class="pulse-fill c3"><span class="pulse-gloss" aria-hidden="true"></span></span>
+            <span class="pulse-code">DATA</span>
+          </button>
+          <button class="pulse-slot" type="button" data-note="392" data-label="ADVANCED SQL &amp; DBMS" data-cursor="SQL 3D">
+            <span class="pulse-depth c4" aria-hidden="true"></span>
+            <span class="pulse-fill c4"><span class="pulse-gloss" aria-hidden="true"></span></span>
+            <span class="pulse-code">SQL</span>
+          </button>
+          <button class="pulse-slot" type="button" data-note="440" data-label="POWER BI &amp; EXCEL DASHBOARDS" data-cursor="BI 3D">
+            <span class="pulse-depth c5" aria-hidden="true"></span>
+            <span class="pulse-fill c5"><span class="pulse-gloss" aria-hidden="true"></span></span>
+            <span class="pulse-code">BI</span>
+          </button>
+          <button class="pulse-slot" type="button" data-note="493.9" data-label="META ADS &amp; CRM TRACKING" data-cursor="ADS 3D">
+            <span class="pulse-depth c6" aria-hidden="true"></span>
+            <span class="pulse-fill c6"><span class="pulse-gloss" aria-hidden="true"></span></span>
+            <span class="pulse-code">ADS</span>
+          </button>
+          <button class="pulse-slot" type="button" data-note="523.3" data-label="FIREBASE, HTML5, CSS3 &amp; JS" data-cursor="WEB 3D">
+            <span class="pulse-depth c7" aria-hidden="true"></span>
+            <span class="pulse-fill c7"><span class="pulse-gloss" aria-hidden="true"></span></span>
+            <span class="pulse-code">WEB</span>
+          </button>
+        </div>
+
+        <p class="capsule-readout mono-tag" id="capsuleReadout" aria-live="polite">
+          [ MOVE CURSOR OR TAP A CAPSULE TO MODULATE THE 3D SPECTRUM ]
+        </p>
+
+        <!-- Live Interactive Capsule Focus Strip (updates on capsule hover/click) -->
+        <div class="capsule-detail-panel" id="capsuleDetail" aria-live="polite">
+          <span class="detail-pill" id="detailCode">SPECTRUM</span>
+          <span class="detail-text" id="detailText">Hover or tap any 3D capsule above to inspect Muthukumar&rsquo;s verified tools, workflows, and credentials in that area.</span>
+        </div>
+
+        <!-- Exact dkton.at Overlapping Display Typography + Center Pill Badge -->
+        <h1 class="hero-title" id="heroTitle">
+          <span class="title-line">TURNING SEARCH</span>
+          <span class="hero-sub-badge">FOR SEO, ANALYTICS &amp; FULL-STACK WEB</span>
+          <span class="title-line">INTO GROWTH WORLDS</span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-lead">
+            I&rsquo;m <strong>Muthukumar M</strong>, a Digital Marketing Executive Intern and B.Sc. (IT) graduate from Coimbatore shaping search visibility, BI dashboards, and full-stack web tools so brands don&rsquo;t just publish, they rank and convert.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#experience" data-cursor="SCROLL">EXPLORE WORK &amp; 3D DEMO</a>
+            <button class="btn-ghost" id="openResumeBtn" type="button" data-cursor="PDF">ENHANCED RESUME VIEW</button>
+          </div>
+        </div>
+
+        <div class="stats-strip" role="list" aria-label="Profile highlights">
+          <div class="stat-item tilt-card" data-tilt data-cursor="INTERN" role="listitem">
+            <span class="stat-val" data-count-target="3" data-count-suffix=" MOS">3 MOS</span>
+            <span class="stat-lbl">Ongoing Digital Marketing &amp; SEO Internship</span>
+          </div>
+          <div class="stat-item tilt-card" data-tilt data-cursor="DEGREE" role="listitem">
+            <span class="stat-val" data-count-target="76.6" data-count-decimals="1" data-count-suffix="%">76.6%</span>
+            <span class="stat-lbl">B.Sc. (IT) &bull; Bharathiar University (2026)</span>
+          </div>
+          <div class="stat-item tilt-card" data-tilt data-cursor="CERTS" role="listitem">
+            <span class="stat-val" data-count-target="4" data-count-suffix=" CERTS">4 CERTS</span>
+            <span class="stat-lbl">SQL, Python, DBMS &amp; Oracle Cloud</span>
+          </div>
+          <div class="stat-item tilt-card" data-tilt data-cursor="AWARD" role="listitem">
+            <span class="stat-val" data-count-target="1" data-count-suffix="ST PLACE">1ST PLACE</span>
+            <span class="stat-lbl">Technical Connection (2024)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC DUAL-TRACK 3D MARQUEE RIBBON -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>ON-PAGE SEO</span><span class="dot">&#9670;</span>
+        <span>TECHNICAL AUDITS</span><span class="dot">&#9670;</span>
+        <span>GA4 &amp; GSC</span><span class="dot">&#9670;</span>
+        <span>PYTHON &amp; SQL</span><span class="dot">&#9670;</span>
+        <span>POWER BI</span><span class="dot">&#9670;</span>
+        <span>FIREBASE FULL-STACK</span><span class="dot">&#9670;</span>
+        <span>META ADS</span><span class="dot">&#9670;</span>
+        <span>ON-PAGE SEO</span><span class="dot">&#9670;</span>
+        <span>TECHNICAL AUDITS</span><span class="dot">&#9670;</span>
+        <span>GA4 &amp; GSC</span><span class="dot">&#9670;</span>
+        <span>PYTHON &amp; SQL</span><span class="dot">&#9670;</span>
+        <span>POWER BI</span><span class="dot">&#9670;</span>
+        <span>FIREBASE FULL-STACK</span><span class="dot">&#9670;</span>
+        <span>META ADS</span><span class="dot">&#9670;</span>
+      </div>
+      <div class="marquee-track marquee-reverse">
+        <span>COIMBATORE &bull; INDIA</span><span class="dot">&#9673;</span>
+        <span>76.6% B.SC. IT</span><span class="dot">&#9673;</span>
+        <span>MADHURA TECHNOLOGIES</span><span class="dot">&#9673;</span>
+        <span>DSMBA DAI ENGINE</span><span class="dot">&#9673;</span>
+        <span>ORACLE CLOUD</span><span class="dot">&#9673;</span>
+        <span>1ST PLACE SYMPOSIUM</span><span class="dot">&#9673;</span>
+        <span>COIMBATORE &bull; INDIA</span><span class="dot">&#9673;</span>
+        <span>76.6% B.SC. IT</span><span class="dot">&#9673;</span>
+        <span>MADHURA TECHNOLOGIES</span><span class="dot">&#9673;</span>
+        <span>DSMBA DAI ENGINE</span><span class="dot">&#9673;</span>
+        <span>ORACLE CLOUD</span><span class="dot">&#9673;</span>
+        <span>1ST PLACE SYMPOSIUM</span><span class="dot">&#9673;</span>
+      </div>
+    </div>
+
+        <!-- ABOUT SECTION + INTERACTIVE ROLE MATCHER -->
+    <section class="section about-section reveal-3d" id="about">
+      <div class="container">
+        <div class="section-label mono-tag">[ about me &amp; role fit ]</div>
+        <div class="about-grid">
+          <div class="about-statement">
+            <h2 class="display-md">I BUILD MEASURABLE DIGITAL EXPERIENCES FROM SEARCH TO STACK.</h2>
+            <div class="role-switcher" role="tablist" aria-label="Preview profile by target role">
+              <button class="role-pill active" type="button" data-role="seo" role="tab" aria-selected="true" data-cursor="SEO FIT">SEO &amp; MARKETING FIT</button>
+              <button class="role-pill" type="button" data-role="data" role="tab" aria-selected="false" data-cursor="DATA FIT">DATA &amp; BI FIT</button>
+              <button class="role-pill" type="button" data-role="web" role="tab" aria-selected="false" data-cursor="WEB FIT">WEB &amp; CLOUD FIT</button>
+            </div>
+          </div>
+          <div class="about-copy">
+            <div class="role-brief tilt-card" data-tilt id="roleBrief" data-cursor="FIT">
+              <div class="card-glare" aria-hidden="true"></div>
+              <span class="mono-tag" id="roleKicker">[ TARGET FIT: DIGITAL MARKETING &amp; SEO ]</span>
+              <h3 class="role-brief-title" id="roleTitle">Search Strategy Backed by Technical Telemetry</h3>
+              <p id="roleSummary">
+                Hands-on internship experience at Madhura Technologies executing On-Page, Off-Page, Technical, and Local SEO alongside GSC, GA4, Meta Ads, AI workflows, and CRM tracking.
+              </p>
+              <div class="role-chips" id="roleChips">
+                <span>On-Page &amp; Meta SEO</span>
+                <span>DA / PA / Spam Score</span>
+                <span>GSC &amp; GA4</span>
+                <span>Meta Ads &amp; CRM</span>
+              </div>
+            </div>
+            <div class="about-meta">
+              <div><span class="mono-tag">LOCATION</span><strong>Coimbatore, India</strong></div>
+              <div><span class="mono-tag">LANGUAGES</span><strong>English &amp; Tamil</strong></div>
+              <div><span class="mono-tag">EMAIL</span><strong>mmuthukumar1005@gmail.com</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE DISCIPLINES (dkton.at "Drei Disziplinen, ein Anspruch" with 3D perspective tilt) -->
+    <section class="section disciplines-section reveal-3d" id="disciplines">
+      <div class="container">
+        <div class="section-label mono-tag">[ core disciplines ]</div>
+        <div class="disciplines-header">
+          <h2 class="display-md">THREE DISCIPLINES, ONE STANDARD.</h2>
+          <p class="mono-sub">Every nuance a lever. Only when search, data, and code align does growth come alive.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card tilt-card" data-tilt data-cursor="01 / SEO" tabindex="0">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="pillar-top">
+              <span class="mono-tag">01 / VISIBILITY</span>
+              <span class="pillar-pill amber"></span>
+            </div>
+            <h3 class="pillar-title">SEO &amp; GROWTH</h3>
+            <p class="pillar-desc">
+              On-Page, Off-Page, Technical, and Local SEO backed by keyword research, website audits, link authority checks, Meta Ads, and AI-powered workflows.
+            </p>
+            <ul class="pillar-list">
+              <li>Blog titles, meta tags &amp; content optimization</li>
+              <li>Backlink analysis, DA/PA/Spam Score &amp; outreach</li>
+              <li>GSC, GA4 tracking &amp; basic CRM pipelines</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card tilt-card" data-tilt data-cursor="02 / DATA" tabindex="0">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="pillar-top">
+              <span class="mono-tag">02 / INTELLIGENCE</span>
+              <span class="pillar-pill orange"></span>
+            </div>
+            <h3 class="pillar-title">DATA &amp; BI ANALYTICS</h3>
+            <p class="pillar-desc">
+              Python scripting, Advanced SQL querying, Power BI dashboards, and automated Excel/CSV pipelines built for decision-tree behavioral insights.
+            </p>
+            <ul class="pillar-list">
+              <li>Python, SQL &amp; C structured problem-solving</li>
+              <li>Interactive Power BI &amp; Excel dashboards</li>
+              <li>Competitor &amp; user-behavior pattern modeling</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card tilt-card" data-tilt data-cursor="03 / WEB" tabindex="0">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="pillar-top">
+              <span class="mono-tag">03 / ENGINEERING</span>
+              <span class="pillar-pill cream"></span>
+            </div>
+            <h3 class="pillar-title">WEB &amp; CLOUD SYSTEMS</h3>
+            <p class="pillar-desc">
+              Responsive web interfaces integrated with MySQL, Firebase Authentication (User/Admin roles), Realtime Database, and Cloud Storage.
+            </p>
+            <ul class="pillar-list">
+              <li>HTML5, CSS3 &amp; JavaScript frontends</li>
+              <li>Firebase Auth, Realtime DB &amp; Cloud Storage</li>
+              <li>MySQL, Git/GitHub, VS Code, SDLC &amp; OOP</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- NEW: Interactive 3D Orbiting Highlight Carousel -->
+        <div class="orbit-block" id="orbitSection">
+          <div class="orbit-head">
+            <div>
+              <span class="mono-tag">[ INTERACTIVE 3D SHOWCASE STAGE ]</span>
+              <h3 class="orbit-heading">SPIN THE 3D PROFILE CAROUSEL</h3>
+            </div>
+            <div class="orbit-controls">
+              <button class="orbit-btn" id="orbitAuto" type="button" aria-pressed="true" data-cursor="SPIN">AUTO-SPIN: ON</button>
+              <button class="orbit-btn" id="orbitPrev" type="button" data-cursor="PREV">&larr; ROTATE</button>
+              <button class="orbit-btn" id="orbitNext" type="button" data-cursor="NEXT">ROTATE &rarr;</button>
+            </div>
+          </div>
+
+          <div class="orbit-viewport" id="orbitViewport" data-cursor="DRAG 3D">
+            <div class="orbit-ring" id="orbitRing">
+              <div class="orbit-card" data-idx="0">
+                <span class="mono-tag">01 / EXPERIENCE</span>
+                <h4>MADHURA TECHNOLOGIES</h4>
+                <p>Digital Marketing Executive Intern executing On-Page, Off-Page, Technical &amp; Local SEO, GSC/GA4 tracking, Meta Ads &amp; CRM.</p>
+                <span class="orbit-badge">OCT 2026 &ndash; PRESENT</span>
+              </div>
+              <div class="orbit-card" data-idx="1">
+                <span class="mono-tag">02 / FLAGSHIP APP</span>
+                <h4>DSMBA FULL-STACK</h4>
+                <p>Python, HTML/CSS/JS &amp; Firebase web platform calculating a Digital Addiction Index with decision-tree insights &amp; CSV/Excel import.</p>
+                <span class="orbit-badge">2025 &ndash; 2026</span>
+              </div>
+              <div class="orbit-card" data-idx="2">
+                <span class="mono-tag">03 / DATA &amp; BI</span>
+                <h4>ANALYTICS &amp; CLOUD</h4>
+                <p>Certified in Advanced SQL, Python for Data Science, DBMS, and Oracle Cloud Infrastructure with Power BI &amp; Excel dashboards.</p>
+                <span class="orbit-badge">4 CERTIFICATIONS</span>
+              </div>
+              <div class="orbit-card" data-idx="3">
+                <span class="mono-tag">04 / RECOGNITION</span>
+                <h4>B.SC. (IT) &amp; 1ST PLACE</h4>
+                <p>76.6% B.Sc. Information Technology at Sri Ramakrishna College of Arts &amp; Science plus 1st Place in Technical Connection (2024).</p>
+                <span class="orbit-badge">COIMBATORE</span>
+              </div>
+            </div>
+          </div>
+          <p class="orbit-hint mono-tag" id="orbitHint">[ DRAG LEFT/RIGHT OR CLICK A CARD IN 3D SPACE ]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRAST EDITORIAL BAND (dkton.at light section + 3D tilt cards + 3D DAI Gauge) -->
+    <section class="section editorial-light reveal-3d" id="experience">
+      <div class="container">
+        <div class="section-label mono-tag dark">[ work &amp; flagship projects ]</div>
+
+        <!-- Experience Spotlight -->
+        <div class="exp-spotlight">
+          <div class="exp-left">
+            <span class="badge-dark">ON-SITE INTERNSHIP &bull; OCT 2026 &ndash; PRESENT</span>
+            <h2 class="display-dark">DIGITAL MARKETING EXECUTIVE INTERN</h2>
+            <p class="exp-company">Madhura Technologies &mdash; Coimbatore (3 Months Ongoing)</p>
+            <div class="exp-tags-dark">
+              <span>On-Page SEO</span>
+              <span>Off-Page SEO</span>
+              <span>Technical Audits</span>
+              <span>GSC &amp; GA4</span>
+              <span>Meta Ads</span>
+              <span>AI Workflows</span>
+            </div>
+          </div>
+
+          <div class="exp-right">
+            <div class="exp-grid">
+              <div class="exp-point tilt-card" data-tilt data-cursor="ON-PAGE">
+                <div class="card-glare" aria-hidden="true"></div>
+                <span class="point-num">01</span>
+                <div>
+                  <h4>On-Page &amp; Content SEO</h4>
+                  <p>Executed keyword research, blog title and description creation, and meta title/meta description improvements.</p>
+                </div>
+              </div>
+              <div class="exp-point tilt-card" data-tilt data-cursor="OFF-PAGE">
+                <div class="card-glare" aria-hidden="true"></div>
+                <span class="point-num">02</span>
+                <div>
+                  <h4>Off-Page &amp; Link Quality</h4>
+                  <p>Supported backlink analysis, guest post outreach, and Domain Authority (DA), Page Authority (PA), and Spam Score checks.</p>
+                </div>
+              </div>
+              <div class="exp-point tilt-card" data-tilt data-cursor="AUDITS">
+                <div class="card-glare" aria-hidden="true"></div>
+                <span class="point-num">03</span>
+                <div>
+                  <h4>Technical &amp; Local Audits</h4>
+                  <p>Identified indexing, site structure, and visibility opportunities while monitoring queries and traffic via GSC and GA4.</p>
+                </div>
+              </div>
+              <div class="exp-point tilt-card" data-tilt data-cursor="CAMPAIGNS">
+                <div class="card-glare" aria-hidden="true"></div>
+                <span class="point-num">04</span>
+                <div>
+                  <h4>Paid Social, AI &amp; CRM</h4>
+                  <p>Performed competitor research and supported Meta Ads (Facebook &amp; Instagram), AI-powered workflows, and CRM tracking.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flagship Project + 3D Interactive DSMBA Concept Simulator -->
+        <div class="project-feature">
+          <div class="project-info">
+            <span class="mono-tag dark">[ FEATURED FULL-STACK PROJECT &bull; 2025 &ndash; 2026 ]</span>
+            <h3 class="project-title">DIGITAL SOCIAL MEDIA BEHAVIOR ANALYZER (DSMBA)</h3>
+            <p class="project-summary">
+              Full-stack web application analyzing social media habits to compute a <strong>Digital Addiction Index (DAI)</strong> across daily usage, sessions, posts, and productivity-impact metrics, powered by decision-tree insights and automated CSV/Excel import workflows.
+            </p>
+            <div class="tech-tags">
+              <span>Python</span>
+              <span>HTML5 / CSS3</span>
+              <span>JavaScript</span>
+              <span>Firebase Auth &amp; Realtime DB</span>
+              <span>Cloud Storage</span>
+              <span>Decision-Tree Analytics</span>
+              <span>CSV / Excel Import</span>
+            </div>
+            <ul class="project-highlights">
+              <li><strong>Role-Based Security:</strong> Firebase Authentication with User and Admin access, Realtime DB, and Cloud Storage.</li>
+              <li><strong>Interactive Dashboards:</strong> Visualization charts and decision-tree analysis producing tailored behavioral insights.</li>
+              <li><strong>Automated Ingestion:</strong> CSV and Excel import pipelines with automated data processing.</li>
+            </ul>
+          </div>
+
+          <div class="dai-simulator tilt-card" data-tilt data-cursor="3D SIM">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="sim-header">
+              <span class="mono-tag">[ INTERACTIVE 3D PROJECT SIMULATOR ]</span>
+              <span class="sim-badge">DSMBA &bull; DAI ENGINE</span>
+            </div>
+            <p class="sim-note">Adjust sample habit sliders to test the 3D Digital Addiction Index ring and decision-tree readout:</p>
+
+            <div class="sim-body">
+              <div class="sim-ring-wrap">
+                <div class="ring-3d-stage" id="ring3dStage">
+                  <div class="ring-gyro" aria-hidden="true"></div>
+                  <svg class="dai-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+                    <circle class="ring-track" cx="70" cy="70" r="56" />
+                    <circle class="ring-prog" id="ringProg" cx="70" cy="70" r="56" />
+                  </svg>
+                  <div class="ring-center">
+                    <span class="mono-tag">DAI</span>
+                    <strong id="daiScore">31</strong>
+                    <span class="dai-tier" id="daiTier">LOW / HEALTHY</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-controls">
+                <label>
+                  <span>Daily Usage: <strong id="valHours">3.5</strong> hrs</span>
+                  <input type="range" id="inHours" min="0.5" max="12" step="0.5" value="3.5" />
+                </label>
+                <label>
+                  <span>Daily Sessions: <strong id="valSessions">18</strong></span>
+                  <input type="range" id="inSessions" min="2" max="60" step="1" value="18" />
+                </label>
+                <label>
+                  <span>Posts / Actions: <strong id="valPosts">12</strong></span>
+                  <input type="range" id="inPosts" min="0" max="50" step="1" value="12" />
+                </label>
+                <label>
+                  <span>Productivity Impact: <strong id="valImpact">4</strong>/10</span>
+                  <input type="range" id="inImpact" min="1" max="10" step="1" value="4" />
+                </label>
+              </div>
+            </div>
+
+            <div class="dai-insight">
+              <span class="mono-tag">DECISION-TREE INSIGHT</span>
+              <p id="daiText">Intentional usage pattern with minimal distraction. Maintain current session boundaries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS, EDUCATION & CERTIFICATIONS -->
+    <section class="section skills-section reveal-3d" id="skills">
+      <div class="container">
+        <div class="section-label mono-tag">[ capabilities &amp; credentials ]</div>
+        <div class="skills-top">
+          <h2 class="display-md">TOOLS, STACK &amp; CERTIFICATIONS</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter skills by domain">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true" data-cursor="ALL">ALL</button>
+            <button class="filter-btn" type="button" data-filter="seo" role="tab" aria-selected="false" data-cursor="SEO">MARKETING &amp; SEO</button>
+            <button class="filter-btn" type="button" data-filter="data" role="tab" aria-selected="false" data-cursor="DATA">DATA &amp; BI</button>
+            <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false" data-cursor="WEB">WEB &amp; CLOUD</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <div class="skill-card tilt-card" data-tilt data-cat="seo" data-cursor="SEO">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">SEO SUITE</span>
+            <h4>Search &amp; Technical Audits</h4>
+            <p>On-Page, Off-Page, Technical &amp; Local SEO, Keyword Research, Website Audits &amp; Meta Optimization</p>
+          </div>
+          <div class="skill-card tilt-card" data-tilt data-cat="seo" data-cursor="ANALYTICS">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">MEASUREMENT</span>
+            <h4>GA4 &amp; Search Console</h4>
+            <p>Site traffic monitoring, search query diagnostics, indexing health &amp; user behavior insights</p>
+          </div>
+          <div class="skill-card tilt-card" data-tilt data-cat="seo" data-cursor="GROWTH">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">AUTHORITY &amp; ADS</span>
+            <h4>Link Building &amp; Meta Ads</h4>
+            <p>DA / PA / Spam Score evaluation, guest post outreach, Facebook &amp; Instagram Ads, basic CRM tracking</p>
+          </div>
+          <div class="skill-card tilt-card" data-tilt data-cat="data" data-cursor="CODE">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">PROGRAMMING</span>
+            <h4>Python, SQL &amp; C</h4>
+            <p>Automation, relational querying, data processing workflows &amp; structured problem-solving</p>
+          </div>
+          <div class="skill-card tilt-card" data-tilt data-cat="data" data-cursor="BI">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">VISUALIZATION</span>
+            <h4>Power BI &amp; Excel</h4>
+            <p>Interactive BI dashboards, automated CSV/Excel import workflows &amp; decision-tree reporting</p>
+          </div>
+          <div class="skill-card tilt-card" data-tilt data-cat="web" data-cursor="UI">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">FRONTEND</span>
+            <h4>HTML5, CSS3 &amp; JavaScript</h4>
+            <p>Responsive web interfaces, clean DOM architecture &amp; interactive browser tooling</p>
+          </div>
+          <div class="skill-card tilt-card" data-tilt data-cat="web" data-cursor="CLOUD">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">DATABASE &amp; CLOUD</span>
+            <h4>Firebase &amp; MySQL</h4>
+            <p>Role-based Firebase Auth, Realtime Database, Cloud Storage, relational DBMS &amp; SDLC</p>
+          </div>
+          <div class="skill-card tilt-card" data-tilt data-cat="web" data-cursor="GIT">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">DEV &amp; AI WORKFLOW</span>
+            <h4>VS Code, Git &amp; GitHub</h4>
+            <p>Version control, OOP concepts, and AI-powered digital marketing execution</p>
+          </div>
+        </div>
+
+        <div class="creds-grid">
+          <div class="cred-panel tilt-card" data-tilt data-cursor="EDU">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="mono-tag">[ EDUCATION &amp; RECOGNITION ]</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-year">2026</span>
+                <div>
+                  <h4>B.Sc. Information Technology &mdash; 76.6%</h4>
+                  <p>Sri Ramakrishna College of Arts &amp; Science, Coimbatore &bull; Bharathiar University (Autonomous)</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-year">2024</span>
+                <div>
+                  <h4>1st Place &mdash; Technical Connection</h4>
+                  <p>Inter-College Technical Symposium, Bishop Ambrose College, Coimbatore</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-year">2023</span>
+                <div>
+                  <h4>HSC (12th) Computer Science &mdash; 63.5%</h4>
+                  <p>Sree Dharmasastha Matriculation Higher Secondary School, Coimbatore (State Board)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-panel tilt-card" data-tilt data-cursor="CERTS">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="mono-tag">[ CERTIFICATIONS ]</div>
+            <ul class="cert-list">
+              <li><span class="cert-name">Advanced SQL</span><span class="cert-date">July 2025</span></li>
+              <li><span class="cert-name">Python for Data Science</span><span class="cert-date">December 2024</span></li>
+              <li><span class="cert-name">Database Management Systems</span><span class="cert-date">July 2024</span></li>
+              <li><span class="cert-name">Oracle Cloud Infrastructure</span><span class="cert-date">December 2023</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section reveal-3d" id="faq">
+      <div class="container">
+        <div class="section-label mono-tag">[ faq ]</div>
+        <h2 class="display-md faq-heading">FREQUENTLY ASKED QUESTIONS</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" data-cursor="EXPAND">
+              <span>What roles is Muthukumar targeting right now?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Digital Marketing Executive, SEO Specialist, Junior Data Analyst, or hybrid Growth &amp; Web Analytics roles combining search optimization, BI reporting, and web engineering.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" data-cursor="EXPAND">
+              <span>How do SEO and Data Analytics work together in his workflow?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>GSC and GA4 telemetry are combined with Python, SQL, Excel, and Power BI analysis to audit indexing issues, evaluate link authority (DA/PA/Spam Score), benchmark competitors, and prioritize high-leverage updates.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" data-cursor="EXPAND">
+              <span>What was built in the DSMBA full-stack project?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>A full-stack analyzer using Python, HTML/CSS/JS, and Firebase (Authentication with User &amp; Admin roles, Realtime Database, Cloud Storage) featuring decision-tree behavioral insights and automated CSV/Excel imports.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" data-cursor="EXPAND">
+              <span>Where is Muthukumar based and what languages does he speak?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Based in Coimbatore, Tamil Nadu, India, currently completing an on-site Digital Marketing Executive Internship at Madhura Technologies. Fluent in English and Tamil (Read, Write, and Speak).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK 3D CANVAS FOOTER (inspired by dkton.at's bottom canvas + giant brand mark) -->
+    <footer class="section contact-footer" id="contact">
+      <canvas class="footer-3d-canvas" id="footer3dCanvas" aria-hidden="true"></canvas>
+      <div class="container footer-inner">
+        <div class="section-label mono-tag">[ let&rsquo;s connect ]</div>
+        <div class="contact-hero">
+          <h2 class="display-lg">READY TO BUILD SEARCH &amp; DATA GROWTH.</h2>
+          <p class="contact-sub">Direct lines for Digital Marketing, SEO, Data Analytics, or full-stack entry roles.</p>
+        </div>
+
+        <div class="contact-cards">
+          <div class="contact-card tilt-card" data-tilt data-cursor="MAIL">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">EMAIL</span>
+            <a class="contact-val" href="mailto:mmuthukumar1005@gmail.com">mmuthukumar1005@gmail.com</a>
+            <button class="copy-btn" type="button" data-copy="mmuthukumar1005@gmail.com" data-cursor="COPY">COPY EMAIL</button>
+          </div>
+          <div class="contact-card tilt-card" data-tilt data-cursor="CALL">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">PHONE</span>
+            <a class="contact-val" href="tel:+918838036070">+91 8838036070</a>
+            <button class="copy-btn" type="button" data-copy="+91 8838036070" data-cursor="COPY">COPY NUMBER</button>
+          </div>
+          <div class="contact-card tilt-card" data-tilt data-cursor="LINKS">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="mono-tag">PROFILES</span>
+            <div class="profile-links">
+              <a href="https://www.linkedin.com/in/muthukumar-m-800292314" target="_blank" rel="noopener noreferrer">[ LinkedIn ]</a>
+              <a href="https://github.com/mmuthukumar1005-tech" target="_blank" rel="noopener noreferrer">[ GitHub ]</a>
+            </div>
+            <span class="mono-tag muted">Coimbatore, Tamil Nadu</span>
+          </div>
+        </div>
+
+        <!-- Recruiter Quick-Outreach Composer -->
+        <div class="outreach-box tilt-card" data-tilt data-cursor="COMPOSE">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="outreach-head">
+            <span class="mono-tag">[ QUICK RECRUITER MESSAGE BUILDER ]</span>
+            <span class="mono-tag muted">OPENS YOUR MAIL APP OR COPIES DRAFT</span>
+          </div>
+          <div class="outreach-grid">
+            <label>
+              <span class="mono-tag">ROLE OF INTEREST</span>
+              <select id="outRole">
+                <option value="Digital Marketing / SEO Executive">Digital Marketing / SEO Executive</option>
+                <option value="Junior Data Analyst">Junior Data Analyst</option>
+                <option value="Web & Analytics Trainee">Web &amp; Analytics Trainee</option>
+              </select>
+            </label>
+            <label>
+              <span class="mono-tag">YOUR NAME / COMPANY (OPTIONAL)</span>
+              <input id="outCompany" type="text" placeholder="e.g., Priya at Acme Digital" />
+            </label>
+            <div class="outreach-actions">
+              <a class="btn-primary sm" id="outMailLink" href="mailto:mmuthukumar1005@gmail.com">OPEN IN EMAIL</a>
+              <button class="btn-ghost sm" id="outCopyBtn" type="button">COPY MESSAGE</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="giant-footer-mark" aria-hidden="true">MUTHUKUMAR M</div>
+
+        <div class="footer-bar">
+          <span>&copy; 2026 MUTHUKUMAR M</span>
+          <div class="footer-right">
+            <button class="link-btn" id="replayIntroBtn" type="button" data-cursor="REPLAY">[ Replay Entrance ]</button>
+            <button class="link-btn" id="printResumeBtn" type="button" data-cursor="PDF">[ Print / Save PDF ]</button>
+            <a href="#hero" data-cursor="TOP">[ Back to Top ]</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Enhanced Print-Ready Resume Modal -->
+  <div class="resume-modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" hidden>
+    <div class="resume-sheet">
+      <div class="modal-toolbar no-print">
+        <span class="mono-tag" id="resumeModalTitle">[ ENHANCED ATS &amp; EXECUTIVE RESUME VIEW ]</span>
+        <div class="modal-actions">
+          <button class="btn-primary sm" id="modalPrintBtn" type="button">PRINT / SAVE PDF</button>
+          <button class="btn-ghost sm" id="closeResumeBtn" type="button">CLOSE</button>
+        </div>
+      </div>
+
+      <article class="ats-resume">
+        <header class="ats-header">
+          <div>
+            <h1>MUTHUKUMAR M</h1>
+            <p class="ats-role">Digital Marketing &amp; SEO Executive &bull; Data Analytics &amp; Web Developer</p>
+          </div>
+          <div class="ats-contact">
+            <span>Coimbatore, Tamil Nadu, India</span>
+            <span>+91 8838036070 &bull; mmuthukumar1005@gmail.com</span>
+            <span>linkedin.com/in/muthukumar-m-800292314 &bull; github.com/mmuthukumar1005-tech</span>
+          </div>
+        </header>
+
+        <section>
+          <h2>PROFESSIONAL SUMMARY</h2>
+          <p>B.Sc. (IT) graduate (76.6%) and Digital Marketing Executive Intern combining hands-on On-Page, Off-Page, Technical, and Local SEO with Python, SQL, Power BI, and full-stack Firebase web development to turn search and behavioral data into measurable growth.</p>
+        </section>
+
+        <section>
+          <h2>EXPERIENCE</h2>
+          <div class="ats-item">
+            <div class="ats-row"><strong>Digital Marketing Executive Intern &mdash; Madhura Technologies (Coimbatore, On-site)</strong><span>Oct 2026 &ndash; Present (3 Months Ongoing)</span></div>
+            <ul>
+              <li>Executed On-Page SEO optimizations across keyword research, blog copy, meta titles, and meta descriptions.</li>
+              <li>Supported Off-Page SEO via backlink analysis, guest post outreach, and DA/PA/Spam Score evaluation.</li>
+              <li>Conducted Technical and Local SEO audits while monitoring traffic, queries, and behavior in GSC and GA4.</li>
+              <li>Assisted with Meta Ads (Facebook &amp; Instagram), competitor research, AI marketing workflows, and CRM tracking.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>PROJECT</h2>
+          <div class="ats-item">
+            <div class="ats-row"><strong>Digital Social Media Behavior Analyzer (DSMBA)</strong><span>2025 &ndash; 2026</span></div>
+            <p class="ats-tech">Python, HTML5, CSS3, JavaScript, Firebase (Auth, Realtime DB, Storage), Data Analytics</p>
+            <ul>
+              <li>Built a full-stack web app computing a Digital Addiction Index (DAI) from daily usage, sessions, posts, and productivity metrics.</li>
+              <li>Created interactive dashboards with decision-tree behavioral insights, role-based User/Admin auth, and CSV/Excel import pipelines.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>SKILLS &amp; CERTIFICATIONS</h2>
+          <p><strong>SEO &amp; Marketing:</strong> On-Page/Off-Page/Technical/Local SEO, GSC, GA4, Link Building, Meta Ads, CRM Tracking, AI Marketing Workflows.</p>
+          <p><strong>Data &amp; Programming:</strong> Python, SQL, C, Power BI, Microsoft Excel, CSV/Excel Automation, Data Visualization.</p>
+          <p><strong>Web &amp; Tools:</strong> HTML5, CSS3, JavaScript, MySQL, Firebase, Git, GitHub, VS Code, SDLC, DBMS, OOP.</p>
+          <p><strong>Certifications:</strong> Advanced SQL (Jul 2025), Python for Data Science (Dec 2024), DBMS (Jul 2024), Oracle Cloud Infrastructure (Dec 2023).</p>
+        </section>
+
+        <section>
+          <h2>EDUCATION &amp; ACHIEVEMENT</h2>
+          <p><strong>B.Sc. (IT)</strong> &mdash; Sri Ramakrishna College of Arts &amp; Science, Bharathiar University (2026) &bull; <strong>76.6%</strong></p>
+          <p><strong>HSC (Computer Science)</strong> &mdash; Sree Dharmasastha Matric. Hr. Sec. School (2023) &bull; <strong>63.5%</strong></p>
+          <p><strong>1st Place &mdash; Technical Connection</strong>, Bishop Ambrose College, Coimbatore (2024) &bull; Languages: Tamil &amp; English.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./script.js?v=29"></script>
+</body>
+</html>
