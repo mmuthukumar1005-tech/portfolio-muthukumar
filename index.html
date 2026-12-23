@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muthukumar M | Digital Marketing, SEO &amp; Data Analytics</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb800'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-size='42' font-weight='900' fill='%23090600'%3EM%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Interactive 3D portfolio of Muthukumar M — Digital Marketing Executive, SEO Specialist, Data Analyst & Full-Stack Web Builder from Coimbatore, Tamil Nadu." />
   <link rel="canonical" href="https://muthusportfolio.vercel.app/" />
   <script>
@@ -24,7 +23,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=31" />
+  <link rel="stylesheet" href="./styles.css?v=29" />
 </head>
 <body class="intro-on">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -35,36 +34,15 @@
     <span class="cursor-chip" id="cursorChip">EXPLORE</span>
   </div>
 
-  <!-- SWARM CURSOR BUILD ENTRANCE (14 agents assemble the portfolio live) -->
-  <div class="intro-curtain" id="introCurtain" role="dialog" aria-modal="true" aria-label="Swarm cursor portfolio intro">
-    <canvas class="swarm-canvas" id="swarmCanvas" aria-hidden="true"></canvas>
-    <div class="swarm-topbar" id="swarmTopbar">
-      <div class="swarm-brand">
-        <span class="swarm-brand-mark" aria-hidden="true">M</span>
-        <span class="swarm-brand-copy">
-          <strong>MUTHUKUMAR M</strong>
-          <em>swarm build &bull; portfolio</em>
-        </span>
-      </div>
-      <div class="swarm-live" aria-hidden="true">
-        <span class="swarm-live-dot"></span>
-        <span class="swarm-live-label">live build &bull; muthusportfolio</span>
-        <span class="swarm-live-pct" id="swarmPct">0%</span>
-        <span class="swarm-live-bar"><i id="swarmLiveBar"></i></span>
-        <span class="swarm-live-meta"><span id="swarmAgentCount">14 agents</span> &middot; <span id="swarmLayers">0 / 0 layers</span></span>
-      </div>
+  <!-- 3D RING FLY-THROUGH ENTRANCE (Pure ring + clean WELCOME finale) -->
+  <div class="intro-curtain" id="introCurtain" role="dialog" aria-modal="true" aria-label="Portfolio intro animation">
+    <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+    <div class="intro-welcome" id="introWelcome" aria-hidden="true">
+      <div class="welcome-halo" aria-hidden="true"></div>
+      <div class="welcome-word">WELCOME</div>
     </div>
-    <div class="swarm-dock" id="swarmDock">
-      <span class="swarm-roster" id="swarmRoster" aria-hidden="true"></span>
-      <span class="swarm-dock-status">
-        <i class="swarm-task-dot" id="swarmTaskDot"></i>
-        <span id="swarmTask">Scanning the page&hellip;</span>
-      </span>
-      <span class="swarm-dock-count" id="swarmCount">0 / 0 layers</span>
-      <span class="swarm-dock-bar" aria-hidden="true"><i id="swarmBar"></i></span>
-      <span class="swarm-helper">Click to pause at cursor</span>
-      <button class="swarm-skip" id="introSkipBtn" type="button" data-cursor="SKIP">Skip build <kbd>Esc</kbd></button>
-    </div>
+    <button class="intro-skip" id="introSkipBtn" type="button" data-cursor="SKIP">Skip</button>
+    <div class="intro-bar" aria-hidden="true"><i id="introBarFill"></i></div>
   </div>
 
   <!-- Persistent Top Navigation (dkton.at floating bar + animated nav meter) -->
@@ -122,7 +100,7 @@
         <div class="hero-meta-row">
           <span class="mono-tag">[ DIGITAL MARKETING &bull; DATA ANALYTICS &bull; FULL-STACK WEB ]</span>
           <div class="hero-meta-actions">
-            <button class="replay-pill mono-tag" id="heroReplayBtn" type="button" data-cursor="REPLAY">&#10022; REPLAY SWARM BUILD</button>
+            <button class="replay-pill mono-tag" id="heroReplayBtn" type="button" data-cursor="REPLAY">&#10022; REPLAY 3D INTRO</button>
             <span class="mono-tag status-pill"><span class="live-dot"></span> OPEN TO WORK &bull; COIMBATORE</span>
           </div>
         </div>
@@ -755,7 +733,7 @@
         <div class="footer-bar">
           <span>&copy; 2026 MUTHUKUMAR M</span>
           <div class="footer-right">
-            <button class="link-btn" id="replayIntroBtn" type="button" data-cursor="REPLAY">[ Replay Swarm Build ]</button>
+            <button class="link-btn" id="replayIntroBtn" type="button" data-cursor="REPLAY">[ Replay Entrance ]</button>
             <button class="link-btn" id="printResumeBtn" type="button" data-cursor="PDF">[ Print / Save PDF ]</button>
             <a href="#hero" data-cursor="TOP">[ Back to Top ]</a>
           </div>
@@ -837,8 +815,6 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="./swarm-intro.js?v=1"></script>
-  <script src="./swarm-sections.js?v=1"></script>
-  <script src="./script.js?v=32"></script>
+  <script src="./script.js?v=30"></script>
 </body>
 </html>
