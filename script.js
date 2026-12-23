@@ -117,11 +117,15 @@
   function handleSwarmIntroFinished() {
     animateStatCounters();
     triggerHeroWelcomeWave();
+    // Arm the scroll-triggered section builds (sections already in view start now).
+    window.SwarmSections?.kick();
   }
 
   function startSwarmIntro() {
     countersPlayed = false;
     window.scrollTo({ top: 0, behavior: "instant" });
+    // Re-arm every section so the inner swarm builds replay on this run.
+    window.SwarmSections?.reset();
     if (window.SwarmIntro) {
       window.SwarmIntro.start({ onFinish: handleSwarmIntroFinished });
     } else {
@@ -748,23 +752,27 @@
   window.addEventListener("resize", updateScroll);
   updateScroll();
 
-  // Intersection Observer for 3D section reveals
-  const revealEls = Array.from(document.querySelectorAll(".reveal-3d"));
-  if ("IntersectionObserver" in window && !reducedMotion) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach((el) => obs.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("in-view"));
+  // Section reveals: SwarmSections builds each section with the cursor swarm
+  // as it scrolls into view (see swarm-sections.js). Keep the old fade-in
+  // observer only as a fallback if that engine is not present.
+  if (!window.SwarmSections) {
+    const revealEls = Array.from(document.querySelectorAll(".reveal-3d"));
+    if ("IntersectionObserver" in window && !reducedMotion) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => obs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("in-view"));
+    }
   }
 
   // ==================== SKILLS FILTER ====================

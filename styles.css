@@ -2666,6 +2666,142 @@ body.intro-on .blur-word {
   }
 }
 
+/* ==================== SWARM SECTION BUILDS ==================== */
+/* JS adds .swarm-sections on <html>: sections stay visible natively and the
+   swarm canvas only overlays the section currently being built on scroll. */
+.swarm-sections main > section.reveal-3d,
+.swarm-sections main > footer.contact-footer {
+  position: relative;
+}
+.swarm-sections .reveal-3d {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+.swarm-sections .reveal-3d .pillar-card,
+.swarm-sections .reveal-3d .exp-point,
+.swarm-sections .reveal-3d .skill-card {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+  transition-delay: 0s !important;
+}
+/* Real content keeps its layout but is hidden while the swarm redraws it. */
+.swarm-building > :not(.swarm-layer) {
+  visibility: hidden !important;
+}
+.swarm-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.swarm-layer .swarm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.swarm-revealing > .swarm-layer {
+  pointer-events: none;
+}
+.swarm-hud {
+  position: sticky;
+  top: 84px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  margin: 0 14px 0 auto;
+  padding: 9px 13px 10px;
+  background: rgba(9, 8, 6, 0.88);
+  border: 1px solid rgba(255, 184, 0, 0.34);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.swarm-hud-pulse {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.18), 0 0 12px rgba(255, 184, 0, 0.8);
+  animation: swarmHudPulse 1.15s ease-in-out infinite;
+}
+.swarm-hud-title {
+  color: var(--amber);
+  font-weight: 700;
+}
+.swarm-hud-sep {
+  flex: none;
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.swarm-hud-meta {
+  color: rgba(255, 255, 255, 0.72);
+}
+.swarm-hud-skip {
+  color: rgba(255, 255, 255, 0.46);
+}
+.swarm-hud-bar {
+  flex: none;
+  width: 58px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.swarm-hud-bar i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--amber);
+}
+@keyframes swarmHudPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.78); }
+}
+@media (max-width: 760px) {
+  .swarm-hud {
+    top: 68px;
+    gap: 7px;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    padding: 8px 10px;
+    margin-right: 10px;
+    max-width: calc(100% - 20px);
+  }
+  .swarm-hud-meta,
+  .swarm-hud-sep {
+    display: none;
+  }
+  .swarm-hud-bar {
+    width: 36px;
+  }
+}
+@media (max-width: 420px) {
+  .swarm-hud-skip {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .ring-3d-stage,
@@ -2692,6 +2828,26 @@ body.intro-on .blur-word {
   .reveal-3d .skill-card {
     opacity: 1;
     translate: none;
+  }
+  .swarm-sections .reveal-3d,
+  .reveal-3d {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .swarm-sections .reveal-3d .pillar-card,
+  .swarm-sections .reveal-3d .exp-point,
+  .swarm-sections .reveal-3d .skill-card {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+  .swarm-layer {
+    display: none !important;
+  }
+  .swarm-hud,
+  .swarm-hud-pulse {
+    animation: none !important;
   }
 }
 
